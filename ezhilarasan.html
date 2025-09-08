@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    /* General */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(120deg, #1a1a2e, #16213e);
+      color: white;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 50px;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #fddb3a;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #fddb3a;
+    }
+
+    /* Sections */
+    section {
+      min-height: 100vh;
+      padding: 100px 50px 50px;
+    }
+
+    .home {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .home h2 {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .home p {
+      font-size: 20px;
+      max-width: 700px;
+    }
+
+    /* Profile Photo */
+    .profile-pic {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 5px solid #fddb3a;
+      margin-bottom: 20px;
+      object-fit: cover;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.5);
+    }
+
+    /* Hammer Button */
+    .hammer-btn {
+      margin-top: 30px;
+      padding: 15px 30px;
+      background: #fddb3a;
+      color: #16213e;
+      font-size: 20px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 0.3s ease;
+    }
+
+    .hammer-btn i {
+      margin-left: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .hammer-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .hammer-btn:hover i {
+      transform: rotate(-45deg);
+    }
+
+    /* Project Section */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 15px;
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .project-card h3 {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      max-width: 600px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border: 2px solid #fddb3a;
+    }
+
+    .contact-form button {
+      background: #fddb3a;
+      color: #16213e;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact-form button:hover {
+      background: white;
+      color: #16213e;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: rgba(0,0,0,0.8);
+    }
+
+    /* Scroll to Top Button */
+    #topBtn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+      background: #fddb3a;
+      color: #16213e;
+      border: none;
+      padding: 15px 20px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 22px;
+      display: none;
+      transition: 0.3s;
+    }
+
+    #topBtn:hover {
+      background: #fff;
+      color: #16213e;
+    }
+
+    #topBtn i {
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Portfolio</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="home" class="home">
+   <img src="https://raw.githubusercontent.com/24h205-a11y/TNSDC-FWD-DigitalPortfolio/refs/heads/main/image/profile.png" alt="My Photo" class="profile-pic">
+   <h2>Hi, I'm Ezhilarasan 👋</h2>
+    <p>I’m a passionate developer who loves creating interactive and modern web applications.</p>
+    <button class="hammer-btn">Hammer Button <i class="fas fa-hammer"></i></button>
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I am a passionate and dedicated learner with a strong interest in technology and software development. Currently pursuing my BCA at A.M. Jain College, I have gained knowledge in various areas of computer science including data structures, programming, and problem-solving techniques. Over time, I developed a special interest in web design and development, where I enjoy creating modern, responsive, and visually appealing websites that provide great user experiences. My skills in HTML, CSS, JavaScript, and front-end design principles allow me to build creative and functional designs that stand out. Along with technical knowledge, I constantly push myself to learn new frameworks, improve my coding practices, and stay updated with the latest trends in UI/UX design. Beyond academics, I enjoy working on personal projects, collaborating with peers, and exploring new challenges that enhance both my technical expertise and creativity. My goal is to become a skilled full-stack developer and contribute to building impactful digital solutions.</p>
+  </section>
+
+  <section id="projects">
+    <h2>My Projects</h2>
+
+<div class="projects">
+  <div class="project-card">
+    <img src="https://raw.githubusercontent.com/24h205-a11y/TNSDC-FWD-DigitalPortfolio/refs/heads/main/protfolio.png" alt="Portfolio Website">
+    <h3>🌐 Portfolio Website</h3>
+  </div>
+  <div class="project-card">
+    <img src="https://raw.githubusercontent.com/24h205-a11y/TNSDC-FWD-DigitalPortfolio/refs/heads/main/image/machine%20learning.jpg" alt="Machine Learning Models">
+    <h3>💻 Machine Learning Models</h3>
+  </div>
+  <div class="project-card">
+    <img src="https://raw.githubusercontent.com/24h205-a11y/TNSDC-FWD-DigitalPortfolio/refs/heads/main/image/data%20strucyure.png" alt="Data Structures Visualizer">
+    <h3>📊 Data Structures Visualizer</h3>
+  </div>
+  <div class="project-card">
+    <img src="https://raw.githubusercontent.com/24h205-a11y/TNSDC-FWD-DigitalPortfolio/refs/heads/main/image/simple%20website.png" alt="Simple Website">
+    <h3>Simple Website</h3>
+  </div>
+</div>
+
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form class="contact-form">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Scroll to Top Button -->
+  <button onclick="topFunction()" id="topBtn">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <footer>
+    <p>© 2025 Ezhilarasan | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Show/Hide scroll to top button
+    let topBtn = document.getElementById("topBtn");
+
+    window.onscroll = function() {
+      if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+        topBtn.style.display = "block";
+      } else {
+        topBtn.style.display = "none";
+      }
+    };
+
+    // Smooth scroll to top
+    function topFunction() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Contact form simple alert
+    document.querySelector(".contact-form").addEventListener("submit", function(e) {
+      e.preventDefault(); // stop page reload
+      alert("Thank you! Your message has been sent.");
+    });
+  </script>
+</body>
+</html>
